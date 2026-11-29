@@ -78,7 +78,8 @@ off. It uses cookieless mode, storing nothing in the browser. PostHog's servers
 count daily visitors from a hash of IP address and user agent with a salt
 discarded each day. Person profiles are off. Events go to a project shared with
 `eavesbard.com` and `tlog.benbirt.io`, told apart by host. The project token in
-`analytics.js` is public and can only send events.
+`analytics.js` is public and can only send events. The site's PostHog dashboard
+is managed in [`infra/`](#infrastructure).
 
 A visit is not counted when the host is not `benbirt.io`, the browser is
 automated (`navigator.webdriver`), Do Not Track is `"1"`, or Global Privacy
@@ -100,24 +101,42 @@ requests for `posthog-js`, which merge themselves once CI passes
 ([`dependabot-auto-merge.yaml`](https://github.com/benbirt/github-infra) in
 benbirt/github-infra). To change the version by hand, use the `pnpm` command in [`MODULE.bazel`](MODULE.bazel).
 
-## DNS and email
+## Infrastructure
 
-The domain's DNS records and its email routing (`ben@benbirt.io`) are OpenTofu
+The domain's DNS records and email routing (`ben@benbirt.io`) are OpenTofu
 configuration in [`infra/`](infra/), run through
-[rules_tofu](https://github.com/benbirt/rules_tofu):
+[rules_tofu](https://github.com/benbirt/rules_tofu). The same configuration and
+state also manage the site's PostHog dashboard (`benbirt.io visits`):
 
 ```sh
-bazel build //infra    # validates the configuration; needs no credentials
-infra/run.sh plan      # plans from termina, with the token from KDE Wallet
+bazel build //infra          # validates the configuration; needs no credentials
+infra/run.sh plan            # plans from termina, with credentials from KDE Wallet
+infra/run.sh check-queries   # runs each dashboard query through PostHog's API
 ```
 
-CI plans on pull requests that change `infra/`, applies on pushes to `main`
-and checks daily that Cloudflare still matches, opening an issue when it does
-not ([`infra.yml`](.github/workflows/infra.yml), which calls
-[github-infra](https://github.com/benbirt/github-infra)'s `tofu.yml`). State is in the Cloudflare R2
-bucket `benbirt-io-tofu-state`.
+The dashboard's insights are in [`infra/insights.ts`](infra/insights.ts),
+written as `insights.json` by `//infra:insights` for
+[`infra/posthog.tf`](infra/posthog.tf). Its query builders
+(`@benbirt/posthog-dashboard`), the `posthog_insights` macro and the OpenTofu
+dashboard module come from [benbirt/posthog](https://github.com/benbirt/posthog),
+pinned by commit in [`MODULE.bazel`](MODULE.bazel). The builders are typed
+against the site's own events, so a chart can only use an event the site sends
+and a property that event has. Every insight counts only events whose `$host`
+is `benbirt.io`; the other sites in project 306168 keep their dashboards in
+`benbirt/eavesbard` and `benbirt/tlog-viewer`. `tofu plan` does not check
+PostHog queries, so `//infra:insights.check` runs each one through PostHog's
+query API. Any change made in PostHog's UI is put back by the next apply.
 
-One Cloudflare token serves all of it: an account-owned API token,
+CI plans on pull requests that change `infra/`, applies on pushes to `main` and
+checks daily that Cloudflare and PostHog still match, opening an issue when
+they do not ([`infra.yml`](.github/workflows/infra.yml), which calls
+[github-infra](https://github.com/benbirt/github-infra)'s `tofu.yml`). It also
+runs `//infra:insights.check`. State is in the Cloudflare R2 bucket
+`benbirt-io-tofu-state`. That bucket also holds the state of
+`benbirt/tlog-viewer`'s PostHog dashboard under a key of its own, using this
+repository's Cloudflare token.
+
+Cloudflare and the state bucket use one account-owned API token,
 `benbirt-io-tofu` (Manage account > Account API tokens), with three policies:
 
 | Scope                                 | Permissions                                                                                                                                                        |
@@ -130,12 +149,19 @@ The `cloudflare` provider uses the token as it is. For the state bucket,
 R2's S3 keys come from it by Cloudflare's rule (the access key ID is the
 token's ID, the secret the SHA-256 of the token), so there are no separate R2
 keys to keep. The token's ID is in [`infra.yml`](.github/workflows/infra.yml)
-and [`infra/run.sh`](infra/run.sh), and changes if the token is replaced.
+and [`infra/run.sh`](infra/run.sh), and changes if the token is replaced. The
+token is the repository secret `CLOUDFLARE_API_TOKEN`, set for Actions and
+again for Dependabot (for provider updates).
 
-The token is the repository secret `CLOUDFLARE_API_TOKEN` (for Actions, and
-again for Dependabot, for its provider updates). `infra/run.sh` reads it from
-KDE Wallet, where this stores it:
+PostHog uses a personal API key (`POSTHOG_API_KEY`), labelled
+`eavesbard-config` in PostHog and limited to project 306168. It has write
+access to dashboards and insights and read access to queries. Like
+`CLOUDFLARE_API_TOKEN`, it is a repository secret for Actions and again for
+Dependabot.
+
+`infra/run.sh` reads both from KDE Wallet, where these store them:
 
 ```sh
 nix shell nixpkgs#libsecret --command secret-tool store --label="Cloudflare benbirt-io-tofu" service cloudflare token benbirt-io-tofu
+nix shell nixpkgs#libsecret --command secret-tool store --label="PostHog eavesbard-config" service posthog project 306168
 ```
