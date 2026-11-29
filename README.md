@@ -96,8 +96,9 @@ without `/posthog.js`, which does not matter because previews are never
 counted.
 
 Dependabot ([`dependabot.yml`](.github/dependabot.yml)) opens weekly pull
-requests for `posthog-js`. They are not merged automatically. To change the
-version by hand, use the `pnpm` command in [`MODULE.bazel`](MODULE.bazel).
+requests for `posthog-js`, which merge themselves once CI passes
+([`dependabot-auto-merge.yaml`](https://github.com/benbirt/github-infra) in
+benbirt/github-infra). To change the version by hand, use the `pnpm` command in [`MODULE.bazel`](MODULE.bazel).
 
 ## DNS and email
 

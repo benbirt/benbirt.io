@@ -1,9 +1,10 @@
 # Weekly version updates, one pull request per ecosystem.
 #
 # Not covered here: .bazelversion and the modules in MODULE.bazel are updated
-# by bazel-updates.yaml. Dependabot cannot evaluate a MODULE.bazel whose
-# extensions read files it does not fetch, as rules_tofu and aspect_rules_js
-# do. Zola is updated by update-zola.yml.
+# by scheduled-bazel-updates.yaml (https://github.com/benbirt/github-infra).
+# Dependabot cannot evaluate a MODULE.bazel whose extensions read files it does
+# not fetch, as rules_tofu and aspect_rules_js do. Zola is updated by
+# update-zola.yml.
 version: 2
 updates:
   # The Cloudflare provider: its version in infra/main.tf and the lock beside
