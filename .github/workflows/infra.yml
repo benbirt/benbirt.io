@@ -1,70 +1,40 @@
 name: Infra
 
-# Keeps the domain's DNS records and email routing in line with infra/: plans
-# on pull requests that change it, applies on pushes to main. State is in
-# Cloudflare R2, locked while a run uses it. Dependabot's pull requests get the
-# same secrets from the repository's Dependabot secrets, so its provider
-# updates are planned too.
+# Keeps the domain's DNS records and email routing in line with infra/, through
+# benbirt/github-infra's tofu.yml (which handles concurrency): plans on pull
+# requests that change it without locking state, applies on pushes and manual
+# runs on main, and runs a daily drift check at 07:03 UTC that opens or
+# comments on a 'drift' issue and fails when live configuration differs,
+# closing the issue when it no longer does. State is in Cloudflare R2.
+# Dependabot's pull requests are planned too, using Dependabot secrets.
 
 on:
   push:
     branches: [main]
     paths:
       - "infra/**"
-      - "tools/r2-keys.sh"
       - "MODULE.bazel"
       - "MODULE.bazel.lock"
       - ".github/workflows/infra.yml"
   pull_request:
     paths:
       - "infra/**"
-      - "tools/r2-keys.sh"
       - "MODULE.bazel"
       - "MODULE.bazel.lock"
       - ".github/workflows/infra.yml"
+  schedule:
+    - cron: "3 7 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
-
-# Plans and applies queue separately.
-# - Pull requests: one plan each, and a new push cancels the old plan. Plans
-#   only read the state, so they take no lock (-lock=false): a cancelled plan
-#   can't leave it held, and plans never wait on an apply.
-# - Applies: one at a time and never cancelled, because an apply stopped
-#   half-way leaves the zone half-changed (and the state lock held).
-# An apply waits for the state lock (-lock-timeout) if someone holds it, for
-# example infra/run.sh, instead of failing on it.
-concurrency:
-  group: infra-${{ github.event_name == 'pull_request' && format('plan-{0}', github.event.pull_request.number) || 'apply' }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  issues: write
 
 jobs:
   infra:
-    # Pull requests from forks get no secrets, so there's nothing to plan with.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
-    env:
+    uses: benbirt/github-infra/.github/workflows/tofu.yml@907d901377bc100ddd3e822b6ebdd2d1e8423acb # v2.0.0
+    with:
+      target: //infra:infra
+      r2_access_key_id: 41fa45362ef015856b11f3af57d8747f
+    secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-    steps:
-      - uses: actions/checkout@v7
-      # The state bucket's S3 keys, derived from the Cloudflare token and
-      # masked in the log.
-      - name: R2 keys
-        run: |
-          keys=$(tools/r2-keys.sh)
-          while IFS= read -r line; do
-            echo "::add-mask::${line#*=}"
-            echo "$line" >> "$GITHUB_ENV"
-          done <<<"$keys"
-      - uses: bazel-contrib/setup-bazel@0.19.2
-        with:
-          bazelisk-cache: true
-          disk-cache: ${{ github.workflow }}
-          repository-cache: true
-      - name: Plan
-        if: github.event_name == 'pull_request'
-        run: bazel run //infra:infra.plan -- -lock=false -no-color
-      - name: Apply
-        if: github.event_name != 'pull_request'
-        run: bazel run //infra:infra.apply -- -lock-timeout=15m -auto-approve -no-color
