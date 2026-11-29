@@ -5,3 +5,8 @@ test --test_output=errors
 # reports Bazel and module versions to Aspect. An empty value does not turn it
 # off: the module treats it as unset and reports everything.
 common --repo_env=ASPECT_TOOLS_TELEMETRY=-all
+
+# TypeScript (infra/insights.ts): emit JavaScript with tsc itself rather than
+# adding a separate transpiler, and skip type-checking dependency .d.ts files.
+common --@aspect_rules_ts//ts:skipLibCheck=always
+common --@aspect_rules_ts//ts:default_to_tsc_transpiler

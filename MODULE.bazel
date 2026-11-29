@@ -3,7 +3,9 @@
 module(name = "benbirt_io")
 
 bazel_dep(name = "aspect_rules_js", version = "3.6.1")
+bazel_dep(name = "aspect_rules_ts", version = "3.10.1")
 bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "rules_nodejs", version = "6.7.7")
 
 # Formatting and Starlark lint from benbirt/bazel-style: bazel run
 # //tools:format, //tools:format.check and //tools:lint.
@@ -38,7 +40,8 @@ http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "ht
     ]
 ]
 
-# The domain's DNS and email routing as OpenTofu (infra/), through rules_tofu.
+# The domain's DNS, email routing and PostHog dashboard as OpenTofu (infra/),
+# through rules_tofu.
 bazel_dep(name = "rules_tofu", version = "0.7.0")
 
 tofu = use_extension("@rules_tofu//toolchain:extensions.bzl", "tofu")
@@ -52,9 +55,10 @@ tf_providers = use_extension("@rules_tofu//tf/providers:extensions.bzl", "tf_pro
 tf_providers.from_lock(lock_file = "//infra:.terraform.lock.hcl")
 use_repo(tf_providers, "tf_providers")
 
-# The site's one npm dependency, posthog-js, loaded by site/static/analytics.js
-# to count visits. It is pinned in package.json and pnpm-lock.yaml so
-# Dependabot can update it. To change the version by hand:
+# npm packages in package.json and pnpm-lock.yaml: posthog-js (loaded by
+# site/static/analytics.js) and the TypeScript devDependencies for
+# infra/insights.ts. Pinned there so Dependabot can update them. To change a
+# version by hand (for example posthog-js):
 #   bazel run -- @pnpm//:pnpm --dir $PWD add --save-exact --lockfile-only posthog-js@<version>
 pnpm = use_extension("@aspect_rules_js//npm:extensions.bzl", "pnpm", dev_dependency = True)
 pnpm.pnpm(pnpm_version_from = "//:package.json")
@@ -73,3 +77,21 @@ npm.npm_exclude_package_contents(
     presets = [],
 )
 use_repo(npm, "npm")
+
+# TypeScript, for the PostHog dashboard's insights (infra/insights.ts), and
+# the Node that runs what it compiles to.
+typescript = use_extension("@aspect_rules_ts//ts:extensions.bzl", "typescript", dev_dependency = True)
+typescript.deps(version_from = "//:package.json")
+use_repo(typescript, "npm_typescript")
+
+node = use_extension("@rules_nodejs//nodejs:extensions.bzl", "node", dev_dependency = True)
+node.toolchain(node_version = "24.22.1")
+
+# The PostHog dashboard's query builders, posthog_insights macro and OpenTofu
+# module, from benbirt/posthog. Not in a registry, so pinned by commit.
+bazel_dep(name = "posthog", version = "0.0.0", dev_dependency = True)
+git_override(
+    module_name = "posthog",
+    commit = "335ded50449231edd0e270521328443f04e23d6a",
+    remote = "https://github.com/benbirt/posthog.git",
+)

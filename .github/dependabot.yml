@@ -7,16 +7,17 @@
 # update-zola.yml.
 version: 2
 updates:
-  # The Cloudflare provider: its version in infra/main.tf and the lock beside
-  # it, which rules_tofu reads (tf_providers.from_lock in MODULE.bazel).
-  # "opentofu", not "terraform", which can't read an OpenTofu lock.
+  # The Cloudflare and PostHog providers: their versions in infra/main.tf and
+  # the lock beside it, which rules_tofu reads (tf_providers.from_lock in
+  # MODULE.bazel). "opentofu", not "terraform", which can't read an OpenTofu
+  # lock.
   - package-ecosystem: opentofu
     directory: /infra
     schedule:
       interval: weekly
 
-  # posthog-js in package.json and pnpm-lock.yaml, read by aspect_rules_js
-  # through npm_translate_lock in MODULE.bazel.
+  # posthog-js, typescript and @types/node in package.json and pnpm-lock.yaml,
+  # read by aspect_rules_js and aspect_rules_ts in MODULE.bazel.
   - package-ecosystem: npm
     directory: /
     schedule:

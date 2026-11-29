@@ -1,12 +1,13 @@
 name: Infra
 
-# Keeps the domain's DNS records and email routing in line with infra/, through
-# benbirt/github-infra's tofu.yml (which handles concurrency): plans on pull
-# requests that change it without locking state, applies on pushes and manual
-# runs on main, and runs a daily drift check at 07:03 UTC that opens or
-# comments on a 'drift' issue and fails when live configuration differs,
-# closing the issue when it no longer does. State is in Cloudflare R2.
-# Dependabot's pull requests are planned too, using Dependabot secrets.
+# Keeps Cloudflare DNS, email routing and the PostHog dashboard in line with
+# infra/, through benbirt/github-infra's tofu.yml (which handles concurrency).
+# Pull requests plan without locking state; pushes and manual runs on main
+# apply. tofu.yml also runs //infra:insights.check against PostHog's query API.
+# A daily drift check at 07:03 UTC opens or comments on a 'drift' issue and
+# fails when live configuration differs, closing the issue when it no longer
+# does. State is in Cloudflare R2. Dependabot's pull requests are planned too,
+# using Dependabot secrets.
 
 on:
   push:
@@ -35,6 +36,8 @@ jobs:
     uses: benbirt/github-infra/.github/workflows/tofu.yml@907d901377bc100ddd3e822b6ebdd2d1e8423acb # v2.0.0
     with:
       target: //infra:infra
+      check: //infra:insights.check
       r2_access_key_id: 41fa45362ef015856b11f3af57d8747f
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}

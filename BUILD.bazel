@@ -1,4 +1,29 @@
+load("@aspect_rules_js//js:defs.bzl", "js_library")
+load("@aspect_rules_js//npm:defs.bzl", "npm_link_package")
+load("@aspect_rules_ts//ts:defs.bzl", "ts_config")
 load("@npm//:defs.bzl", "npm_link_all_packages")
 
-# Links posthog-js from pnpm-lock.yaml so //site:posthog can copy out its SDK.
+# Links pnpm-lock.yaml packages: posthog-js for //site:posthog, and
+# @types/node for //infra.
 npm_link_all_packages(name = "node_modules")
+
+# Query builders for the PostHog dashboard, from @posthog (benbirt/posthog).
+npm_link_package(
+    name = "node_modules/@benbirt/posthog-dashboard",
+    src = "@posthog//dashboard:pkg",
+    visibility = ["//infra:__pkg__"],
+)
+
+ts_config(
+    name = "tsconfig",
+    src = "tsconfig.json",
+    visibility = ["//infra:__pkg__"],
+)
+
+# Passed to //infra:insights so Node sees "type": "module" when running the
+# compiled insights.ts.
+js_library(
+    name = "package_json",
+    srcs = ["package.json"],
+    visibility = ["//infra:__pkg__"],
+)
