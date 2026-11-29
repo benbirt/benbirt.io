@@ -132,9 +132,7 @@ checks daily that Cloudflare and PostHog still match, opening an issue when
 they do not ([`infra.yml`](.github/workflows/infra.yml), which calls
 [github-infra](https://github.com/benbirt/github-infra)'s `tofu.yml`). It also
 runs `//infra:insights.check`. State is in the Cloudflare R2 bucket
-`benbirt-io-tofu-state`. That bucket also holds the state of
-`benbirt/tlog-viewer`'s PostHog dashboard under a key of its own, using this
-repository's Cloudflare token.
+`benbirt-io-tofu-state`.
 
 Cloudflare and the state bucket use one account-owned API token,
 `benbirt-io-tofu` (Manage account > Account API tokens), with three policies:
