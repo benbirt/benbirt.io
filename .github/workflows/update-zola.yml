@@ -61,6 +61,6 @@ jobs:
             gh pr edit update-zola --title "$title" --body "$body"
           fi
           # A pull request opened with the workflow's own token does not start
-          # the Pages workflow, whose build main requires. Starting it by hand
-          # on the branch is allowed, and reports on the same commit.
-          gh workflow run pages.yml --ref update-zola
+          # ci.yaml, whose test check main requires. Starting it by hand on the
+          # branch is allowed, and reports on the same commit.
+          gh workflow run ci.yaml --ref update-zola

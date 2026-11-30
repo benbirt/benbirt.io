@@ -67,7 +67,8 @@ dependency.
 ## Deploying
 
 Every push to `main` builds the site and deploys it to GitHub Pages
-([`pages.yml`](.github/workflows/pages.yml)).
+([`ci.yaml`](.github/workflows/ci.yaml), which calls
+[github-infra](https://github.com/benbirt/github-infra)'s `bazel-ci` action).
 
 ## Analytics
 
