@@ -1,3 +1,4 @@
+load("@bazel_lib//lib:write_source_files.bzl", "write_source_files")
 load("@bazel_style//:defs.bzl", "style")
 
 # bazel run //tools:format formats every git-tracked file, with the formatters
@@ -6,3 +7,11 @@ load("@bazel_style//:defs.bzl", "style")
 # attribute in .gitattributes. OpenTofu files are formatted with the tofu this
 # repository already has, from rules_tofu.
 style(terraform = "@rules_tofu//tofu")
+
+# bazel run //tools:bazelrc copies shared.bazelrc from benbirt/bazel-style,
+# because Bazel cannot import a .bazelrc from another module.
+# //tools:bazelrc_test fails while the copy is stale.
+write_source_files(
+    name = "bazelrc",
+    files = {"shared.bazelrc": "@bazel_style//bazelrc:shared.bazelrc"},
+)
