@@ -4,7 +4,7 @@
   "type": "module",
   "packageManager": "pnpm@10.28.0",
   "dependencies": {
-    "posthog-js": "1.455.4"
+    "posthog-js": "1.456.7"
   },
   "devDependencies": {
     "@types/node": "26.6.11",
