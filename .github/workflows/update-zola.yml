@@ -21,7 +21,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: update
         run: |
           version="$(tools/zola/update.sh)"
@@ -36,7 +36,7 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.update.outputs.changed == 'true'
-        uses: bazel-contrib/setup-bazel@0.19.2
+        uses: bazel-contrib/setup-bazel@f34d6a05eae3c24acab7fa54587492daeaeffdab # 0.19.2
         with:
           bazelisk-cache: true
           repository-cache: true
@@ -61,6 +61,6 @@ jobs:
             gh pr edit update-zola --title "$title" --body "$body"
           fi
           # A pull request opened with the workflow's own token does not start
-          # ci.yaml, whose test check main requires. Starting it by hand on the
+          # ci.yml, whose test check main requires. Starting it by hand on the
           # branch is allowed, and reports on the same commit.
-          gh workflow run ci.yaml --ref update-zola
+          gh workflow run ci.yml --ref update-zola
