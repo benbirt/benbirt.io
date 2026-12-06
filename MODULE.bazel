@@ -8,7 +8,7 @@ bazel_dep(name = "platforms", version = "1.1.0")
 bazel_dep(name = "rules_nodejs", version = "6.7.7")
 
 # For write_source_files in tools/BUILD.bazel.
-bazel_dep(name = "bazel_lib", version = "3.8.0", dev_dependency = True)
+bazel_dep(name = "bazel_lib", version = "3.9.0", dev_dependency = True)
 
 # Formatting, Starlark lint and shared Bazel settings from benbirt/bazel-style:
 # bazel run //tools:format, //tools:format.check, //tools:lint and
