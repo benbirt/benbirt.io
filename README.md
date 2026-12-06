@@ -67,7 +67,7 @@ dependency.
 ## Deploying
 
 Every push to `main` builds the site and deploys it to GitHub Pages
-([`ci.yaml`](.github/workflows/ci.yaml), which calls
+([`ci.yml`](.github/workflows/ci.yml), which calls
 [github-infra](https://github.com/benbirt/github-infra)'s `bazel-ci` action).
 
 ## Analytics
@@ -99,7 +99,7 @@ counted.
 
 Dependabot ([`dependabot.yml`](.github/dependabot.yml)) opens weekly pull
 requests for `posthog-js`, which merge themselves once CI passes
-([`dependabot-auto-merge.yaml`](https://github.com/benbirt/github-infra) in
+([`dependabot-auto-merge.yml`](https://github.com/benbirt/github-infra) in
 benbirt/github-infra). To change the version by hand, use the `pnpm` command in [`MODULE.bazel`](MODULE.bazel).
 
 ## Infrastructure
