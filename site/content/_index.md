@@ -111,7 +111,7 @@ A scorecard for the card game Flip 7, with a couple of fun extras.
 A scorecard for the card game Skyjo.
 
 - [Open it](https://skyjo.benbirt.io/)
-- [Code](https://github.com/benbirt/skyjo)
+- [Code](https://github.com/benbirt/skyjo-scorecard)
 
 ### The Hollow Isle
 
