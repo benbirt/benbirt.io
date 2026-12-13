@@ -78,8 +78,8 @@ resource "cloudflare_dns_record" "flip7" {
   comment = "GitHub Pages: benbirt/flip7-scorecard"
 }
 
-# The Skyjo scorecard, served by GitHub Pages from benbirt/skyjo, whose Pages
-# settings name this domain.
+# The Skyjo scorecard, served by GitHub Pages from benbirt/skyjo-scorecard,
+# whose Pages settings name this domain.
 resource "cloudflare_dns_record" "skyjo" {
   zone_id = local.zone_id
   name    = "skyjo.${local.domain}"
@@ -87,7 +87,7 @@ resource "cloudflare_dns_record" "skyjo" {
   content = "benbirt.github.io"
   ttl     = 1
   proxied = false
-  comment = "GitHub Pages: benbirt/skyjo"
+  comment = "GitHub Pages: benbirt/skyjo-scorecard"
 }
 
 # tlog-viewer, served by GitHub Pages from benbirt/tlog-viewer, whose Pages
