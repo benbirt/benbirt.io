@@ -106,6 +106,13 @@ A scorecard for the card game Flip 7, with a couple of fun extras.
 - [Open it](https://flip7.benbirt.io/)
 - [Code](https://github.com/benbirt/flip7-scorecard)
 
+### Skyjo Scorecard
+
+A scorecard for the card game Skyjo.
+
+- [Open it](https://skyjo.benbirt.io/)
+- [Code](https://github.com/benbirt/skyjo)
+
 ### The Hollow Isle
 
 A top-down action game that runs in the browser, inspired by my love of the
