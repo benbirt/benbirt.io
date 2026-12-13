@@ -1,11 +1,11 @@
-# benbirt.io's DNS records and email routing in Cloudflare, its PostHog
-# dashboard (posthog.tf) and every repository's R2 state bucket (state.tf), so
-# that they are reviewed and changed here rather than in either UI. CI plans
-# on pull requests and applies on pushes to main (.github/workflows/infra.yml).
+# benbirt.io's DNS records and email routing in Cloudflare, and its PostHog
+# dashboard (posthog.tf), so that they are reviewed and changed here rather
+# than in either UI. CI plans on pull requests and applies on pushes to main
+# (.github/workflows/infra.yml).
 #
 # Credentials come from the environment:
 #   CLOUDFLARE_API_TOKEN                       the Cloudflare token (README.md): the zone and
-#                                              the R2 buckets
+#                                              the state bucket
 #   AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY   the state bucket's S3 keys: that token's ID
 #                                              and its SHA-256
 #   POSTHOG_API_KEY                            personal API key for PostHog project 306168

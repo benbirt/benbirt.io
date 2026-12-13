@@ -107,8 +107,7 @@ benbirt/github-infra). To change the version by hand, use the `pnpm` command in 
 The domain's DNS records and email routing (`ben@benbirt.io`) are OpenTofu
 configuration in [`infra/`](infra/), run through
 [rules_tofu](https://github.com/benbirt/rules_tofu). The same configuration and
-state also manage the site's PostHog dashboard (`benbirt.io visits`) and the
-Cloudflare R2 buckets that hold OpenTofu state:
+state also manage the site's PostHog dashboard (`benbirt.io visits`):
 
 ```sh
 bazel build //infra          # validates the configuration; needs no credentials
@@ -133,29 +132,17 @@ CI plans on pull requests that change `infra/`, applies on pushes to `main` and
 checks daily that Cloudflare and PostHog still match, opening an issue when
 they do not ([`infra.yml`](.github/workflows/infra.yml), which calls
 [github-infra](https://github.com/benbirt/github-infra)'s `tofu.yml`). It also
-runs `//infra:insights.check`.
-
-[`infra/state.tf`](infra/state.tf) declares one Cloudflare R2 bucket in the EU
-jurisdiction for each `benbirt` repository, named `<repository>-tofu-state`,
-including this repository's own state bucket (`benbirt-io-tofu-state`). The
-buckets have `prevent_destroy`. To give another repository a bucket, add its
-name to `state_bucket_repositories`. That creates only the bucket; each other
-repository still needs its own account API token with Object Read & Write on
-its bucket alone, made by hand in Cloudflare.
+runs `//infra:insights.check`. State is in the Cloudflare R2 bucket
+`benbirt-io-tofu-state`.
 
 Cloudflare and the state bucket use one account-owned API token,
-`benbirt-io-tofu` (Manage account > Account API tokens), with two policies:
+`benbirt-io-tofu` (Manage account > Account API tokens), with three policies:
 
-| Scope                 | Permissions                                                                                                                                                        |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| The `benbirt.io` zone | Zone: Read, Zone Settings: Edit (switching Email Routing on), DNS: Edit (records and DNSSEC), Email Routing Rules: Edit, Dynamic URL Redirects: Edit (redirect.tf) |
-| The account           | Email Routing Addresses: Edit, Workers R2 Storage: Edit (state.tf)                                                                                                 |
-
-Workers R2 Storage: Edit at account scope is needed to manage the buckets in
-`state.tf`; without it, `tofu plan` fails with 403 on the R2 API. That
-permission covers every R2 bucket in the account, so `benbirt-io-tofu-state`
-needs no separate policy, and this token can read and write every repository's
-state.
+| Scope                                 | Permissions                                                                                                                                                        |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The `benbirt.io` zone                 | Zone: Read, Zone Settings: Edit (switching Email Routing on), DNS: Edit (records and DNSSEC), Email Routing Rules: Edit, Dynamic URL Redirects: Edit (redirect.tf) |
+| The account                           | Email Routing Addresses: Edit                                                                                                                                      |
+| The R2 bucket `benbirt-io-tofu-state` | Object Read & Write                                                                                                                                                |
 
 The `cloudflare` provider uses the token as it is. For the state bucket,
 R2's S3 keys come from it by Cloudflare's rule (the access key ID is the
