@@ -46,7 +46,7 @@ http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "ht
 
 # The domain's DNS, email routing and PostHog dashboard as OpenTofu (infra/),
 # through rules_tofu.
-bazel_dep(name = "rules_tofu", version = "0.7.0")
+bazel_dep(name = "rules_tofu", version = "0.7.1")
 
 tofu = use_extension("@rules_tofu//toolchain:extensions.bzl", "tofu")
 use_repo(tofu, "tofu_toolchains")
