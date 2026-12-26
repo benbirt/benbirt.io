@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       posthog-js:
-        specifier: 1.464.0
-        version: 1.464.0
+        specifier: 1.467.9
+        version: 1.467.9
     devDependencies:
       '@types/node':
         specifier: 26.6.12
@@ -21,14 +21,14 @@ importers:
 
 packages:
 
-  '@posthog/browser-common@0.16.8':
-    resolution: {integrity: sha512-eB1X2g2Kv815L83t5IKTuu2euHzEH3tyjM1kKcLEBAEc5Y/dFnrPQjI8DEB8Bnx9f3URbRsiOdE4gY0d5epu8A==}
+  '@posthog/browser-common@0.16.17':
+    resolution: {integrity: sha512-fjLO3/a5t4AI1Sf56qd4Hs+v/o/c9izmtzLIOzvRpaSI/YI17FS3X72YXLgNhLlnv7JZ1Pk2JWoJfoUFO8MA2Q==}
 
-  '@posthog/core@1.73.6':
-    resolution: {integrity: sha512-GFyJdVwoit9nQ++AAejDMfYBn8bBP3ad1rOtsIGZCFwJaAZeJ1ZF19LOALkTd1W9etytlu5UT9NvT/5gvWW9vw==}
+  '@posthog/core@1.74.4':
+    resolution: {integrity: sha512-RNwXYXJgw1+64cVI6OHKQXiG1qNTaLVjLRn4/6Ip9lcWdbfcuAJ5xAqrIh6ldYyYBDWNQlecPM7NNHtEtoyCdQ==}
 
-  '@posthog/types@1.429.3':
-    resolution: {integrity: sha512-3Zsv3DD4qnoESOfVaPBOmfvtHuQ0cfVsQaQ7kS5FkjW+mzVm3wViKwwM34LXtSXABfOX1676x33RKyKCK3UC5Q==}
+  '@posthog/types@1.430.2':
+    resolution: {integrity: sha512-lArG9BNKELOS0nf2POs5muxeouUjc8ZkLx/Dy5dVk0dLoL5v8UygaySyGfMdTlw9GsbLRspNVw+0Ctz86rYwCA==}
 
   '@types/node@26.6.12':
     resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
@@ -156,17 +156,17 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  core-js@3.51.0:
-    resolution: {integrity: sha512-7bDKx/5jm5MxzsXxc93g6Z2+4ZsuT/MddrfRmTDJNAkWsYWHU8EVNEsBiIEWnMAMCHMmRfUEjkuo3jeNBOIHRw==}
+  core-js@3.52.0:
+    resolution: {integrity: sha512-mlIMGqd1XxzbdIJzEYnhj5V/z4ciyZ4V4xsw13z2ZINqviuET66XPGcqsUIWd4pcu7DIc9Ar/p9iwZV6PNDviA==}
 
-  dompurify@3.5.1:
-    resolution: {integrity: sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==}
+  dompurify@3.5.2:
+    resolution: {integrity: sha512-RvrJuC66vrhoj+qX7KJCM8b4831WYkav0NakRZhnAT283CIBYTfl87wAkqO6r9OPKJDoaNcMexNQRIDW94azOg==}
 
   fflate@0.4.9:
     resolution: {integrity: sha512-zdxgIEddhfsyCaWpJ2SdXEP8ZMrKJ6+5jl4OupODcywU0IhRk6gdXuVGcPICyfx2H97hVK7xmJtRLPjkxAX8Vw==}
 
-  posthog-js@1.464.0:
-    resolution: {integrity: sha512-XVis2t3qV/X4vB35zyhtYskYDUaOQ1+M/YimXnZZEXg4NcTaF2V8hU2Z7fXHduLP1UvFPidwTlhPMcTRVd70EA==}
+  posthog-js@1.467.9:
+    resolution: {integrity: sha512-SnOfrSBGYNX+LYF3naFh1pToWKTcmqtezvozLvXWDOvqIbn5dVDyVaGe4mZFX6C3bx9CVv5jBtOIE8DEXbHL1Q==}
     peerDependencies:
       '@types/react': '>=16.8.0'
       react: '>=16.8.0'
@@ -200,21 +200,21 @@ packages:
 
 snapshots:
 
-  '@posthog/browser-common@0.16.8':
+  '@posthog/browser-common@0.16.17':
     dependencies:
-      '@posthog/core': 1.73.6
-      '@posthog/types': 1.429.3
-      dompurify: 3.5.1
+      '@posthog/core': 1.74.4
+      '@posthog/types': 1.430.2
+      dompurify: 3.5.2
       fflate: 0.4.9
       preact: 10.29.8
     transitivePeerDependencies:
       - preact-render-to-string
 
-  '@posthog/core@1.73.6':
+  '@posthog/core@1.74.4':
     dependencies:
-      '@posthog/types': 1.429.3
+      '@posthog/types': 1.430.2
 
-  '@posthog/types@1.429.3': {}
+  '@posthog/types@1.430.2': {}
 
   '@types/node@26.6.12':
     dependencies:
@@ -283,21 +283,21 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  core-js@3.51.0: {}
+  core-js@3.52.0: {}
 
-  dompurify@3.5.1:
+  dompurify@3.5.2:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
   fflate@0.4.9: {}
 
-  posthog-js@1.464.0:
+  posthog-js@1.467.9:
     dependencies:
-      '@posthog/browser-common': 0.16.8
-      '@posthog/core': 1.73.6
-      '@posthog/types': 1.429.3
-      core-js: 3.51.0
-      dompurify: 3.5.1
+      '@posthog/browser-common': 0.16.17
+      '@posthog/core': 1.74.4
+      '@posthog/types': 1.430.2
+      core-js: 3.52.0
+      dompurify: 3.5.2
       fflate: 0.4.9
       preact: 10.29.8
       web-vitals: 6.2.3
