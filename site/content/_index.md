@@ -106,6 +106,14 @@ A scorecard for the card game Flip 7, with a couple of fun extras.
 - [Open it](https://flip7.benbirt.io/)
 - [Code](https://github.com/benbirt/flip7-scorecard)
 
+### Intervals
+
+An interval timer for gym workouts. A workout is a link, so an AI app can write
+one.
+
+- [Open it](https://intervals.benbirt.io/)
+- [Code](https://github.com/benbirt/intervals)
+
 ### Skyjo Scorecard
 
 A scorecard for the card game Skyjo.
