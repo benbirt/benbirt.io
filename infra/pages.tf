@@ -90,6 +90,18 @@ resource "cloudflare_dns_record" "skyjo" {
   comment = "GitHub Pages: benbirt/skyjo-scorecard"
 }
 
+# Intervals, served by GitHub Pages from benbirt/intervals, whose Pages settings
+# name this domain.
+resource "cloudflare_dns_record" "intervals" {
+  zone_id = local.zone_id
+  name    = "intervals.${local.domain}"
+  type    = "CNAME"
+  content = "benbirt.github.io"
+  ttl     = 1
+  proxied = false
+  comment = "GitHub Pages: benbirt/intervals"
+}
+
 # tlog-viewer, served by GitHub Pages from benbirt/tlog-viewer, whose Pages
 # settings name this domain.
 resource "cloudflare_dns_record" "tlog" {
