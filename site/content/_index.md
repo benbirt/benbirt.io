@@ -108,8 +108,7 @@ A scorecard for the card game Flip 7, with a couple of fun extras.
 
 ### Intervals
 
-An interval timer for gym workouts. A workout is a link, so an AI app can write
-one.
+An interval timer for gym workouts, with shareable links an AI app can write.
 
 - [Open it](https://intervals.benbirt.io/)
 - [Code](https://github.com/benbirt/intervals)
